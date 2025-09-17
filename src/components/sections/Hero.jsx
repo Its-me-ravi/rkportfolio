@@ -3,55 +3,57 @@ import { IoIosArrowForward } from "react-icons/io";
 
 function Hero() {
   return (
-    <section id="hero" className="pb-28 pt-24 sm:pt-28 md:pt-44 flex px-6 lg:px-24">
-      <div className="self-center">
-        <div className="hs-tooltip [--placement:right] w-20 hs-tooltip-toggle">
+    <section
+  id="hero"
+  className="relative w-full bg-gradient-to-br from-white via-gray-50 to-gray-100 
+             dark:from-zinc-900 dark:via-zinc-800 dark:to-zinc-900 
+             mt-6 py-12 sm:py-16 md:py-20 
+             px-6 sm:px-8 lg:px-20"
+>
+
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        
+        {/* Left Content */}
+        <div className="text-center lg:text-left">
+          <h2 className="text-sm uppercase tracking-wider text-red-500 dark:text-red-400 font-semibold">
+            {user_info.main.role}
+          </h2>
+          <h1 className="mt-3 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">
+  <span className="inline-block bg-gradient-to-r from-red-500 via-pink-500 to-purple-600 
+                   bg-clip-text text-transparent animate-[shine_2s_linear_infinite] 
+                   hover:scale-105 transition-transform duration-500">
+    {user_info.main.name}
+  </span>
+</h1>
+
+          <p className="mt-5 text-base sm:text-lg text-gray-700 dark:text-zinc-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            {user_info.main.description}
+          </p>
+
+          <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+            <a
+              href="#projects"
+              className="px-7 py-3 rounded-xl bg-red-600 text-white font-medium shadow-md hover:bg-red-700 transition duration-300 text-center"
+            >
+              View Projects
+            </a>
+            <a
+              href="#contact"
+              className="px-7 py-3 rounded-xl border border-gray-700 dark:border-gray-200 font-medium hover:bg-gray-100 dark:hover:bg-zinc-700 transition duration-300 flex items-center justify-center gap-2 text-center"
+            >
+              <span>Contact</span>
+              <IoIosArrowForward className="text-lg" />
+            </a>
+          </div>
+        </div>
+
+        {/* Right Image */}
+        <div className="flex justify-center lg:justify-end">
           <img
             src={user_info.main.photo}
-            className="rounded-full mb-6 lg:hidden"
-            alt="Daniel Shan Balico Graduation Picture"
+            alt={user_info.main.name}
+            className="w-56 sm:w-64 lg:w-[320px] rounded-2xl shadow-xl transform hover:scale-[1.02] transition duration-500 ease-in-out"
           />
-
-          {/* =========== TOOLTIP TEXT =========== */}
-          <span className="hs-tooltip-content hs-tooltip-shown:opacity-100 hs-tooltip-shown:visible opacity-0 transition-opacity  inline-block absolute invisible z-10 py-1 px-2 bg-white border dark:border-zinc-800 dark:bg-zinc-950 text-xs font-medium text-zinc-950 dark:text-white rounded shadow-sm" role="tooltip">
-            Hello! 👋 How are you doing? 🤔
-          </span>
-        </div>
-        <div className="flex gap-2 align-center flex-wrap md:flex-nowrap">
-          <div className="lg:w-[80%] text-zinc-900 dark:text-zinc-100 self-center">
-            <h2 className="text-xl">{user_info.main.role}</h2>
-            <h1 className="font-black mt-3 text-5xl lg:w-[85%]">
-              {user_info.main.name}
-            </h1>
-
-            <p className="mt-6 dark:text-zinc-300 text-base font-light lg:w-[87%] leading-7">
-              {user_info.main.description}
-            </p>
-
-            <div className="flex gap-2 mt-6">
-              <a
-                href="#projects"
-                className="px-6 py-3 border border-black hover:bg-red-800 hover:text-white hover:border-red-800 dark:border-white font-medium transition-all duration-300"
-              >
-                Projects
-              </a>
-              <a
-                href="#contact"
-                className="px-6 py-3 hover:text-red-800 dark:hover:text-red-500 transition-all duration-300 flex gap-3 hover:gap-4"
-              >
-                <span className="self-center font-medium">Contact</span>
-                <IoIosArrowForward className="self-center" />
-              </a>
-            </div>
-          </div>
-
-          <div className="hidden lg:block w-[480px] self-center">
-            <img
-              className="rounded-[10%] transform rotate-3"
-              src={user_info.main.photo}
-              alt="Daniel Shan Balico Graduation Picture"
-            />
-          </div>
         </div>
       </div>
     </section>
